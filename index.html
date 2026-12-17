@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barun Sản Xuất</title>
+<meta name="theme-color" content="#14213d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Barun SX">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #14213d; font-family: system-ui, sans-serif; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #f1f5f9; }
+  #wait { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: #fff; text-align: center; padding: 24px; }
+  #wait img { width: 96px; height: 96px; border-radius: 22px; }
+  #wait a { color: #93c5fd; font-size: 15px; }
+  #wait p { margin: 0; font-size: 15px; opacity: .85; }
+</style>
+</head>
+<body>
+<div id="wait">
+  <img src="icon-192.png" alt="">
+  <p>Đang mở Barun Sản Xuất…</p>
+  <a id="direct" href="#" hidden>Không mở được? Bấm vào đây</a>
+</div>
+<script>
+  // Đường dẫn app (bản chính, link xưởng) trên Google Apps Script
+  var APP = "https://script.google.com/macros/s/AKfycbwyajyZWq-ZFAv2QHJKkv0VdsEfAs63oV4Y9uxLpVhxKC2hVT3Ni5F38iX3QVbQGTUs/exec";
+  // Link riêng của tổ (vd. ?page=dong-goi hoặc #tien-do-khoet) chuyển nguyên vào app
+  var q = new URLSearchParams(location.search);
+  if (q.get("test") === "1") { APP = "https://script.google.com/macros/s/AKfycbyAER2qIBS3sljhaa9OWZH9DTiOpBRDHb-n6yoeTFO8SeAKAomt6WYYh4tU-FRBU_SS/exec"; q.delete("test"); }
+  var qs = q.toString();
+  APP = APP + (qs ? "?" + qs : "") + location.hash;
+  var f = document.createElement("iframe");
+  f.src = APP;
+  f.title = "Barun Sản Xuất";
+  f.allow = "camera; clipboard-read; clipboard-write; fullscreen";
+  f.style.visibility = "hidden";
+  f.onload = function () { f.style.visibility = "visible"; };
+  document.body.appendChild(f);
+  // Nếu app chưa hiện sau 12 giây, cho bấm mở thẳng
+  var d = document.getElementById("direct");
+  d.href = APP;
+  setTimeout(function () { d.hidden = false; }, 12000);
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+</script>
+</body>
+</html>
