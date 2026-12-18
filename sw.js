@@ -1,5 +1,5 @@
 // Vỏ app Barun Sản Xuất: chỉ lưu sẵn trang vỏ và biểu tượng. Dữ liệu luôn lấy trực tiếp từ app Google (không lưu trên máy).
-const C = "barun-shell-v2";
+const C = "barun-shell-v3";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
