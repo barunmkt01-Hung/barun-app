@@ -46,6 +46,20 @@
   var d = document.getElementById("direct");
   d.href = APP;
   setTimeout(function () { d.hidden = false; }, 12000);
+  // Ghi nhớ đăng nhập (18/12): app trong khung Google gửi "vé đăng nhập" (không phải PIN/mật khẩu) lên đây giữ hộ,
+  // vì bộ nhớ của khung Google trong app điện thoại có thể bị trình duyệt xóa. Chỉ nhận/gửi cho đúng khung app của mình.
+  var K = "barun-login";
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.barun !== 1 || !/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)) return;
+    try { if (!e.source || e.source.top !== window) return; } catch (x) { return; }
+    if (d.type === "get") {
+      var v = {}; try { v = JSON.parse(localStorage.getItem(K) || "{}"); } catch (x) {}
+      e.source.postMessage({ barun: 1, type: "token", token: v.token || "", user: v.user || "" }, e.origin);
+    } else if (d.type === "set" && typeof d.token === "string" && d.token.length > 20 && d.token.length < 200) {
+      localStorage.setItem(K, JSON.stringify({ token: d.token, user: String(d.user || "").slice(0, 60) }));
+    } else if (d.type === "clear") localStorage.removeItem(K);
+  });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 </script>
 </body>
